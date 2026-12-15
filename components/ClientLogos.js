@@ -178,7 +178,7 @@ export default function ClientLogos({ title = 'Stores & Brands We Work With', su
               <CardWrapper
                 key={client.id}
                 {...wrapperProps}
-                className="apple-card apple-card-interactive"
+                className={isOffline ? 'apple-card' : 'apple-card apple-card-interactive'}
                 style={{
                   padding: '18px 18px 16px 18px',
                   borderRadius: '16px',

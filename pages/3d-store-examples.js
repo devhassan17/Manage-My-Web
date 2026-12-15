@@ -12,6 +12,12 @@ import Footer from '../components/Footer';
 
 export default function ThreeDStoreExamples() {
   const [demoModalOpen, setDemoModalOpen] = useState(false);
+  const [selectedIndustry, setSelectedIndustry] = useState('Fashion, Apparel & Footwear');
+
+  const openForIndustry = (industry) => {
+    setSelectedIndustry(industry || 'Fashion, Apparel & Footwear');
+    setDemoModalOpen(true);
+  };
 
   const examples = [
     {
@@ -66,11 +72,12 @@ export default function ThreeDStoreExamples() {
   return (
     <>
       <SEOHead
-        title="3D Virtual Showroom & E-Commerce Examples | ManageMyWeb"
-        description="Explore interactive 3D e-commerce showroom examples across specialty coffee, fashion, beauty, watches, electronics, and furniture. View our live demo or request a custom preview."
+        title="3D Virtual Showroom & Store Examples | ManageMyWeb"
+        description="Explore interactive 3D e-commerce showroom examples across coffee, fashion, skincare, watches, electronics, and furniture. View the demo or request yours."
         keywords="3D ecommerce website examples, virtual showroom examples, interactive 3D shop demo, Shopify 3D store showcase"
         canonicalUrl="https://www.managemyweb.co/3d-store-examples"
         showBreadcrumbs={true}
+        preloadImage="/images/3d-store-poster.jpg"
       />
 
       <CountdownBanner onClaimDemo={() => setDemoModalOpen(true)} />
@@ -122,21 +129,54 @@ export default function ThreeDStoreExamples() {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
               {examples.map((ex) => (
-                <div key={ex.title} className="apple-card" style={{ padding: '28px', borderRadius: '20px', background: '#FBFBFD' }}>
-                  <div style={{ fontSize: '11.5px', fontWeight: 600, color: '#0066CC', textTransform: 'uppercase', marginBottom: '6px' }}>
-                    {ex.industry}
+                <div
+                  key={ex.title}
+                  className="apple-card"
+                  style={{
+                    padding: '28px',
+                    borderRadius: '20px',
+                    background: '#FBFBFD',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '16px',
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: '11.5px', fontWeight: 600, color: '#0066CC', textTransform: 'uppercase', marginBottom: '6px' }}>
+                      {ex.industry}
+                    </div>
+                    <h3 style={{ fontSize: '19px', fontWeight: 600, color: '#1D1D1F', marginBottom: '8px' }}>
+                      {ex.title}
+                    </h3>
+                    <p style={{ color: '#424245', fontSize: '14px', lineHeight: 1.55, marginBottom: '14px' }}>
+                      {ex.desc}
+                    </p>
+                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '6px', margin: 0, padding: 0, color: '#1D1D1F', fontSize: '13px', fontWeight: 500 }}>
+                      {ex.highlights.map((h) => (
+                        <li key={h}>✓ {h}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 style={{ fontSize: '19px', fontWeight: 600, color: '#1D1D1F', marginBottom: '8px' }}>
-                    {ex.title}
-                  </h3>
-                  <p style={{ color: '#424245', fontSize: '14px', lineHeight: 1.55, marginBottom: '14px' }}>
-                    {ex.desc}
-                  </p>
-                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '6px', margin: 0, padding: 0, color: '#1D1D1F', fontSize: '13px', fontWeight: 500 }}>
-                    {ex.highlights.map((h) => (
-                      <li key={h}>✓ {h}</li>
-                    ))}
-                  </ul>
+
+                  <button
+                    type="button"
+                    onClick={() => openForIndustry(ex.industry)}
+                    style={{
+                      alignSelf: 'flex-start',
+                      background: '#EDF5FF',
+                      border: '1px solid #C8E0FF',
+                      borderRadius: '980px',
+                      padding: '8px 16px',
+                      color: '#0066CC',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      fontFamily: 'inherit',
+                    }}
+                  >
+                    Preview This Industry in 3D ›
+                  </button>
                 </div>
               ))}
             </div>
@@ -148,7 +188,11 @@ export default function ThreeDStoreExamples() {
       </main>
 
       <Footer onOpenDemoModal={() => setDemoModalOpen(true)} />
-      <LeadModal isOpen={demoModalOpen} onClose={() => setDemoModalOpen(false)} />
+      <LeadModal
+        isOpen={demoModalOpen}
+        onClose={() => setDemoModalOpen(false)}
+        initialCategory={selectedIndustry}
+      />
     </>
   );
 }

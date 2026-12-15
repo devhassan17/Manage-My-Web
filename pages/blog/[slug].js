@@ -25,15 +25,18 @@ export default function ArticlePage({ article, slug }) {
 
   const articleUrl = `https://www.managemyweb.co/blog/${slug}`;
   const relatedPosts = BLOG_POSTS_LIST.filter((p) => p.slug !== slug).slice(0, 4);
+  const seoTitle = article.seoTitle || article.title;
+  const metaDescription = article.metaDescription || article.lead;
+  const modifiedDate = article.updatedIsoDate || article.isoDate;
 
   const schemaNodes = [
     {
       '@type': 'BlogPosting',
       headline: article.title,
-      description: article.lead,
+      description: metaDescription,
       image: `https://www.managemyweb.co${article.image}`,
       datePublished: article.isoDate,
-      dateModified: article.isoDate,
+      dateModified: modifiedDate,
       author: {
         '@type': 'Organization',
         name: article.author || 'ManageMyWeb Team',
@@ -43,11 +46,25 @@ export default function ArticlePage({ article, slug }) {
     },
   ];
 
+  if (Array.isArray(article.faqs) && article.faqs.length > 0) {
+    schemaNodes.push({
+      '@type': 'FAQPage',
+      mainEntity: article.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    });
+  }
+
   return (
     <>
       <SEOHead
-        title={`${article.title} | ManageMyWeb`}
-        description={article.lead}
+        title={seoTitle}
+        description={metaDescription}
         ogImage={article.image}
         ogType="article"
         canonicalUrl={articleUrl}
@@ -85,6 +102,7 @@ export default function ArticlePage({ article, slug }) {
 
             <div style={{ fontSize: '14px', color: '#6E6E73' }}>
               By <strong style={{ color: '#1D1D1F', fontWeight: 500 }}>{article.author}</strong>
+              {article.updatedDate ? ` · Updated ${article.updatedDate}` : ''}
             </div>
           </div>
 
@@ -94,13 +112,42 @@ export default function ArticlePage({ article, slug }) {
               color: '#1D1D1F',
               lineHeight: 1.55,
               fontWeight: 400,
-              paddingBottom: '28px',
+              paddingBottom: '24px',
               borderBottom: '1px solid #D2D2D7',
-              marginBottom: '36px',
+              marginBottom: '28px',
             }}
           >
             {article.lead}
           </div>
+
+          {article.quickAnswer && (
+            <aside
+              aria-label="Quick summary"
+              style={{
+                background: '#EDF5FF',
+                border: '1px solid #C8E0FF',
+                borderRadius: '16px',
+                padding: '20px 22px',
+                marginBottom: '32px',
+              }}
+            >
+              <div
+                style={{
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: '#0066CC',
+                  marginBottom: '6px',
+                }}
+              >
+                Quick Answer
+              </div>
+              <p style={{ margin: 0, fontSize: '15.5px', color: '#1D1D1F', lineHeight: 1.6 }}>
+                {article.quickAnswer}
+              </p>
+            </aside>
+          )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', fontSize: '17px', color: '#424245', lineHeight: 1.75 }}>
             {article.sections.map((sec) => (
@@ -112,6 +159,34 @@ export default function ArticlePage({ article, slug }) {
               </div>
             ))}
           </div>
+
+          {Array.isArray(article.faqs) && article.faqs.length > 0 && (
+            <section style={{ marginTop: '44px', paddingTop: '32px', borderTop: '1px solid #D2D2D7' }}>
+              <h2 style={{ fontSize: '24px', fontWeight: 600, color: '#1D1D1F', marginBottom: '18px', letterSpacing: '-0.02em' }}>
+                Frequently Asked Questions
+              </h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                {article.faqs.map((faq) => (
+                  <div
+                    key={faq.q}
+                    style={{
+                      background: '#FFFFFF',
+                      border: '1px solid #E5E5EA',
+                      borderRadius: '14px',
+                      padding: '18px 20px',
+                    }}
+                  >
+                    <h3 style={{ fontSize: '16.5px', fontWeight: 600, color: '#1D1D1F', marginBottom: '6px' }}>
+                      {faq.q}
+                    </h3>
+                    <p style={{ margin: 0, fontSize: '15px', color: '#424245', lineHeight: 1.6 }}>
+                      {faq.a}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section
             style={{

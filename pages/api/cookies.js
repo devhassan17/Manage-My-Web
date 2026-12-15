@@ -1,4 +1,4 @@
-import { verifyAdmin } from '../../utils/auth';
+import { extractBearerToken, verifyAdmin, verifyAdminToken } from '../../utils/auth';
 import {
   getCookieStore,
   readDataAsync,
@@ -72,11 +72,29 @@ function parseDetailedClient(uaString = '') {
   };
 }
 
+function safeDecodeGeo(value = '') {
+  if (!value || typeof value !== 'string') return '';
+  try {
+    return decodeURIComponent(value);
+  } catch (e) {
+    return value;
+  }
+}
+
 function resolveTrafficSource(referrer = '') {
   if (!referrer || referrer === 'Direct / Bookmark' || referrer === '') {
     return 'Direct Navigation / Bookmark';
   }
   const refLower = referrer.toLowerCase();
+  if (refLower.includes('chatgpt.com') || refLower.includes('chat.openai.com')) {
+    return 'ChatGPT (AI Search)';
+  }
+  if (refLower.includes('perplexity.ai')) return 'Perplexity (AI Search)';
+  if (refLower.includes('claude.ai')) return 'Claude (AI Search)';
+  if (refLower.includes('gemini.google.com')) return 'Google Gemini (AI Search)';
+  if (refLower.includes('copilot.microsoft.com') || refLower.includes('bing.com/chat')) {
+    return 'Microsoft Copilot (AI Search)';
+  }
   if (refLower.includes('google.')) return 'Google Organic Search';
   if (refLower.includes('bing.')) return 'Bing Search';
   if (refLower.includes('duckduckgo.')) return 'DuckDuckGo';
@@ -116,9 +134,16 @@ async function resolveCookieStore() {
 export default async function handler(req, res) {
   const store = await resolveCookieStore();
 
-  // GET: Return cookie config + stats + recent logs
+  // GET: Return full store for authenticated admins; public callers only receive banner config (no visitor PII)
   if (req.method === 'GET') {
-    return res.status(200).json(store);
+    const token = extractBearerToken(req);
+    const isAdmin = Boolean(token && verifyAdminToken(token));
+    if (isAdmin) {
+      res.setHeader('Cache-Control', 'private, no-store');
+      return res.status(200).json(store);
+    }
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+    return res.status(200).json({ config: store.config });
   }
 
   // POST: Record visitor consent decision OR pageview event (public endpoint)
@@ -133,10 +158,14 @@ export default async function handler(req, res) {
         telemetry = {},
       } = req.body || {};
 
+      const cleanInputPath = (path || '/').split('?')[0] || '/';
+      if (cleanInputPath === '/admin' || cleanInputPath.startsWith('/admin/')) {
+        return res.status(200).json({ success: true, ignored: true });
+      }
+
       if (eventType === 'pageview') {
-        const cleanPath = (path || '/').split('?')[0] || '/';
         store.stats.totalPageViews = (store.stats.totalPageViews || 0) + 1;
-        store.stats.pageViewsByPath[cleanPath] = (store.stats.pageViewsByPath[cleanPath] || 0) + 1;
+        store.stats.pageViewsByPath[cleanInputPath] = (store.stats.pageViewsByPath[cleanInputPath] || 0) + 1;
         await writeDataAsync('cookie-stats.json', store);
         return res.status(200).json({ success: true });
       }
@@ -177,8 +206,8 @@ export default async function handler(req, res) {
       const rawUA = req.headers['user-agent'] || '';
       const clientInfo = parseDetailedClient(rawUA);
       const countryCode = (req.headers['x-vercel-ip-country'] || '').toUpperCase();
-      const city = req.headers['x-vercel-ip-city'] || '';
-      const region = req.headers['x-vercel-ip-country-region'] || '';
+      const city = safeDecodeGeo(req.headers['x-vercel-ip-city'] || '');
+      const region = safeDecodeGeo(req.headers['x-vercel-ip-country-region'] || '');
       const flag = getCountryFlag(countryCode);
       const ipAddress = (
         req.headers['x-forwarded-for'] ||
@@ -246,8 +275,6 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         success: true,
-        entry,
-        stats: store.stats,
       });
     } catch (e) {
       return res.status(500).json({ error: 'Failed to record cookie consent: ' + e.message });

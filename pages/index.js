@@ -141,18 +141,22 @@ export default function Home({ serverSeo }) {
     <>
       <SEOHead
         title="3D E-Commerce Website Development | ManageMyWeb"
-        description="Build a custom 3D e-commerce storefront for Shopify or WooCommerce. Let customers explore interactive showrooms in their browser and request a free demo from ManageMyWeb."
+        description="Build a fast browser-based 3D e-commerce storefront for Shopify or WooCommerce. Let shoppers explore virtual shelves and request a free 3D demo."
         keywords="3D ecommerce website development, 3D virtual store development, custom 3D Shopify store, WooCommerce 3D store, interactive 3D storefront, virtual showroom development, ManageMyWeb"
         canonicalUrl="https://www.managemyweb.co/"
         serverSeo={serverSeo}
+        preloadImage="/images/3d-store-poster.jpg"
         schemaData={[
           {
             '@type': 'VideoObject',
             name: 'Interactive 3D E-Commerce Storefront Walkthrough — 30-Second Demo',
             description:
               'See how shoppers explore a browser-based 3D storefront, view products on shelves, and route into checkout without downloading an app.',
-            thumbnailUrl: ['https://www.managemyweb.co/images/og-cover.png'],
-            uploadDate: '2026-11-08T00:00:00+00:00',
+            thumbnailUrl: [
+              'https://www.managemyweb.co/images/3d-store-poster.jpg',
+              'https://www.managemyweb.co/images/og-cover.png',
+            ],
+            uploadDate: '2026-12-15T00:00:00+00:00',
             duration: 'PT34S',
             contentUrl: 'https://www.managemyweb.co/videos/3d-store-preview.mp4',
             embedUrl: 'https://www.managemyweb.co/experience',
@@ -534,7 +538,7 @@ export default function Home({ serverSeo }) {
               {ecommerceVerticals.map((v, idx) => (
                 <div
                   key={v.title}
-                  className="apple-card apple-card-interactive"
+                  className="apple-card"
                   style={{
                     padding: '26px',
                     borderRadius: '18px',
@@ -565,16 +569,18 @@ export default function Home({ serverSeo }) {
                     </p>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
                     <button
+                      type="button"
                       onClick={() => openModalForCategory(v.category, 'demo')}
                       style={{
-                        background: 'none',
-                        border: 'none',
-                        padding: 0,
+                        background: '#EDF5FF',
+                        border: '1px solid #C8E0FF',
+                        borderRadius: '980px',
+                        padding: '7px 14px',
                         color: '#0066CC',
-                        fontSize: '13.5px',
-                        fontWeight: 500,
+                        fontSize: '13px',
+                        fontWeight: 600,
                         cursor: 'pointer',
                         fontFamily: 'inherit',
                       }}
@@ -582,13 +588,15 @@ export default function Home({ serverSeo }) {
                       Request Free 3D Demo ›
                     </button>
                     <button
+                      type="button"
                       onClick={() => openModalForCategory(v.category, 'quotation')}
                       style={{
-                        background: 'none',
-                        border: 'none',
-                        padding: 0,
+                        background: '#F5F5F7',
+                        border: '1px solid #E5E5EA',
+                        borderRadius: '980px',
+                        padding: '7px 14px',
                         color: '#1D1D1F',
-                        fontSize: '13.5px',
+                        fontSize: '13px',
                         fontWeight: 500,
                         cursor: 'pointer',
                         fontFamily: 'inherit',
@@ -899,7 +907,7 @@ export default function Home({ serverSeo }) {
               {BLOG_POSTS_LIST.slice(0, 4).map((post) => (
                 <article
                   key={post.slug}
-                  className="apple-card apple-card-interactive"
+                  className="apple-card apple-card-interactive card-link-overlay"
                   style={{
                     padding: '24px',
                     borderRadius: '18px',
@@ -908,6 +916,7 @@ export default function Home({ serverSeo }) {
                     flexDirection: 'column',
                     justifyContent: 'space-between',
                     gap: '14px',
+                    cursor: 'pointer',
                   }}
                 >
                   <div>
@@ -920,7 +929,7 @@ export default function Home({ serverSeo }) {
                       </span>
                     </div>
                     <h3 style={{ fontSize: '17px', fontWeight: 600, color: '#1D1D1F', marginBottom: '8px', lineHeight: 1.35 }}>
-                      <Link href={`/blog/${post.slug}`} style={{ color: '#1D1D1F', textDecoration: 'none' }}>
+                      <Link href={`/blog/${post.slug}`} className="stretched-link" style={{ color: '#1D1D1F', textDecoration: 'none' }}>
                         {post.title}
                       </Link>
                     </h3>
@@ -931,9 +940,9 @@ export default function Home({ serverSeo }) {
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '10px', borderTop: '1px solid #ECECEE' }}>
                     <span style={{ fontSize: '12px', color: '#6E6E73' }}>{post.readTime}</span>
-                    <Link href={`/blog/${post.slug}`} style={{ fontSize: '13.5px', fontWeight: 600, color: '#0066CC', textDecoration: 'none' }}>
+                    <span style={{ fontSize: '13.5px', fontWeight: 600, color: '#0066CC' }} aria-hidden="true">
                       Read Guide →
-                    </Link>
+                    </span>
                   </div>
                 </article>
               ))}

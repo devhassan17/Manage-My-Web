@@ -100,6 +100,17 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--border-medium);
 }
 
+.card-link-overlay {
+  position: relative;
+}
+
+.card-link-overlay .stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
 /* Classic Apple Segmented Control */
 .segmented-control {
   background: #E8E8ED;

@@ -1,28 +1,28 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { captureUtmParams, syncConsentState } from '../utils/analytics';
+import { captureUtmParams, getAttributionPayload, syncConsentState } from '../utils/analytics';
 
 function getClientTelemetry() {
   if (typeof window === 'undefined') return {};
-  let webgl = 'WebGL 2.0 (Active)';
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (gl) {
-      const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-      if (debugInfo) {
-        webgl = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || 'WebGL 2.0 (Active)';
-      }
-    }
-  } catch (e) {}
+  // Avoid creating a synchronous WebGL2 context during click handling (major INP bottleneck).
+  const webgl =
+    typeof window.WebGL2RenderingContext !== 'undefined'
+      ? 'WebGL 2.0 Supported'
+      : typeof window.WebGLRenderingContext !== 'undefined'
+        ? 'WebGL 1.0 Supported'
+        : 'Unavailable';
 
+  const attribution = getAttributionPayload();
   const params = new URLSearchParams(window.location.search || '');
+  const resolvedReferrer = attribution?.referrer || document.referrer || 'Direct / Bookmark';
+
   return {
-    referrer: document.referrer || 'Direct / Bookmark',
+    referrer: resolvedReferrer,
+    landingPage: attribution?.landingPage || window.location.pathname || '/',
     screenResolution: `${window.screen?.width || 0} × ${window.screen?.height || 0}`,
     viewportSize: `${window.innerWidth || 0} × ${window.innerHeight || 0}`,
-    pixelRatio: window.devicePixelRatio ? `${window.devicePixelRatio}x (Retina)` : '1x',
+    pixelRatio: window.devicePixelRatio ? `${Math.round(window.devicePixelRatio * 100) / 100}x` : '1x',
     colorScheme:
       window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'Dark Mode'
@@ -35,15 +35,16 @@ function getClientTelemetry() {
     timezone: Intl?.DateTimeFormat ? Intl.DateTimeFormat().resolvedOptions().timeZone : '',
     webgl,
     utm: {
-      source: params.get('utm_source') || '',
-      medium: params.get('utm_medium') || '',
-      campaign: params.get('utm_campaign') || '',
+      source: params.get('utm_source') || attribution?.utmSource || '',
+      medium: params.get('utm_medium') || attribution?.utmMedium || '',
+      campaign: params.get('utm_campaign') || attribution?.utmCampaign || '',
     },
   };
 }
 
 export default function CookieConsent() {
   const router = useRouter();
+  const submittingRef = useRef(false);
   const [visible, setVisible] = useState(false);
   const [showCustomize, setShowCustomize] = useState(false);
   const [bannerConfig, setBannerConfig] = useState({
@@ -61,10 +62,10 @@ export default function CookieConsent() {
   });
 
   useEffect(() => {
-    // Capture UTM parameters cleanly for non-PII attribution
+    // Capture UTM parameters, landing page, and referrer cleanly for non-PII attribution
     captureUtmParams();
 
-    // Do not show cookie banner on the Admin dashboard
+    // Do not show cookie banner or track pageviews on the Admin dashboard
     if (router.pathname.startsWith('/admin')) {
       setVisible(false);
       return;
@@ -82,17 +83,30 @@ export default function CookieConsent() {
         const parsed = JSON.parse(savedConsent);
         if (parsed?.categories) {
           syncConsentState(parsed.categories);
+          if (parsed.categories.analytics) {
+            fetch('/api/cookies', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                eventType: 'pageview',
+                path: router.asPath || '/',
+                visitorId,
+              }),
+              keepalive: true,
+            }).catch(() => {});
+          }
         }
       } catch (e) {}
+      return;
     }
 
-    // Fetch banner config from server
+    // Only fetch public banner config when visitor has not yet saved consent
     fetch('/api/cookies')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.config) {
           setBannerConfig(data.config);
-          if (!savedConsent && data.config.enabled !== false) {
+          if (data.config.enabled !== false) {
             setCategories({
               essential: true,
               analytics: data.config.defaultAnalytics !== false,
@@ -101,33 +115,13 @@ export default function CookieConsent() {
             });
             setVisible(true);
           }
-        } else if (!savedConsent) {
+        } else {
           setVisible(true);
         }
       })
       .catch(() => {
-        if (!savedConsent) setVisible(true);
+        setVisible(true);
       });
-
-    // If user already accepted analytics cookies, log pageview
-    if (savedConsent) {
-      try {
-        const parsed = JSON.parse(savedConsent);
-        if (parsed?.categories?.analytics) {
-          fetch('/api/cookies', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              eventType: 'pageview',
-              path: router.asPath || '/',
-              visitorId,
-            }),
-          }).catch(() => {});
-        }
-      } catch (e) {
-        // ignore parse error
-      }
-    }
   }, [router.pathname, router.asPath]);
 
   // Listen for custom event to reopen cookie settings from Footer
@@ -155,38 +149,55 @@ export default function CookieConsent() {
     return () => window.removeEventListener('mmw:open-cookie-settings', handleOpenSettings);
   }, []);
 
-  const recordDecision = async (decision, selectedCategories) => {
-    const visitorId = localStorage.getItem('mmw_visitor_id') || `v-${Math.random().toString(36).substring(2, 8)}`;
-    const payload = {
-      decision,
-      categories: selectedCategories,
-      timestamp: new Date().toISOString(),
-    };
+  const recordDecision = (decision, selectedCategories) => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
 
-    localStorage.setItem('mmw_cookie_consent', JSON.stringify(payload));
-    document.cookie = `mmw_cookie_consent=${encodeURIComponent(decision)}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
-    syncConsentState(selectedCategories);
-
+    // Immediately dismiss banner so the browser paints on the very next frame (fast INP)
     setVisible(false);
     setShowCustomize(false);
 
-    try {
-      const telemetry = getClientTelemetry();
-      await fetch('/api/cookies', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          eventType: 'consent',
+    const scheduleDeferred =
+      typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function'
+        ? (fn) => window.requestAnimationFrame(() => setTimeout(fn, 0))
+        : (fn) => setTimeout(fn, 0);
+
+    scheduleDeferred(() => {
+      try {
+        const visitorId =
+          localStorage.getItem('mmw_visitor_id') || `v-${Math.random().toString(36).substring(2, 8)}`;
+        const payload = {
           decision,
           categories: selectedCategories,
-          path: router.asPath || '/',
-          visitorId,
-          telemetry,
-        }),
-      });
-    } catch (e) {
-      // non-blocking
-    }
+          timestamp: new Date().toISOString(),
+        };
+
+        localStorage.setItem('mmw_cookie_consent', JSON.stringify(payload));
+        document.cookie = `mmw_cookie_consent=${encodeURIComponent(decision)}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
+        syncConsentState(selectedCategories);
+
+        const telemetry = getClientTelemetry();
+        fetch('/api/cookies', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            eventType: 'consent',
+            decision,
+            categories: selectedCategories,
+            path: telemetry.landingPage || router.asPath || '/',
+            visitorId,
+            telemetry,
+          }),
+          keepalive: true,
+        })
+          .catch(() => {})
+          .finally(() => {
+            submittingRef.current = false;
+          });
+      } catch (e) {
+        submittingRef.current = false;
+      }
+    });
   };
 
   const handleAcceptAll = () => {

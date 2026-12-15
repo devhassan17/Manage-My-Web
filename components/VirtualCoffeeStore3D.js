@@ -55,8 +55,11 @@ export default function VirtualCoffeeStore3D({ onOpenContact, isFullscreen = fal
       >
         {staticFallback ? (
           <img
-            src="/images/og-cover.png"
+            src="/images/3d-store-poster.jpg"
             alt="Preview of an interactive 3D e-commerce showroom showing product shelves and checkout counter"
+            width={1280}
+            height={720}
+            fetchPriority="high"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         ) : (
@@ -272,10 +275,11 @@ export default function VirtualCoffeeStore3D({ onOpenContact, isFullscreen = fal
       >
         {staticFallback ? (
           <img
-            src="/images/og-cover.png"
+            src="/images/3d-store-poster.jpg"
             alt="Static preview of a browser-based 3D virtual storefront showing walkable aisles, product shelves, and checkout counter"
-            width={1200}
-            height={630}
+            width={1280}
+            height={720}
+            fetchPriority="high"
             style={{
               width: '100%',
               height: 'auto',

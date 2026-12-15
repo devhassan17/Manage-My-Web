@@ -23,9 +23,9 @@ export default function BlogIndex() {
   return (
     <>
       <SEOHead
-        title="3D E-Commerce Guides & 2027 Development Insights | ManageMyWeb"
-        description="Practical 2027 guides and implementation insights for e-commerce teams: 2027 3D store trends, Shopify and WooCommerce architecture, mobile speed, SEO, and scope factors."
-        keywords="2027 ecommerce website trends, 3D ecommerce 2027, Shopify 3D guide, 3D ecommerce cost factors, website maintenance checklist, 3D SEO"
+        title="3D E-Commerce Guides & Storefront Playbooks | ManageMyWeb"
+        description="Practical 2026–2027 guides for e-commerce teams: 3D store trends, Shopify and WooCommerce architecture, pricing drivers, mobile speed, and SEO."
+        keywords="2026 2027 ecommerce website trends, 3D ecommerce guide, Shopify 3D store, 3D ecommerce cost factors, website maintenance checklist, 3D SEO"
         canonicalUrl="https://www.managemyweb.co/blog"
         showBreadcrumbs={true}
         schemaData={{
@@ -114,7 +114,7 @@ export default function BlogIndex() {
             {visiblePosts.map((post) => (
               <article
                 key={post.slug}
-                className="apple-card apple-card-interactive"
+                className="apple-card apple-card-interactive card-link-overlay"
                 style={{
                   borderRadius: '18px',
                   background: '#FFFFFF',
@@ -122,6 +122,7 @@ export default function BlogIndex() {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
+                  cursor: 'pointer',
                 }}
               >
                 <div>
@@ -137,7 +138,7 @@ export default function BlogIndex() {
                     {post.date}
                   </div>
                   <h2 style={{ fontSize: '19px', fontWeight: 600, color: '#1D1D1F', marginBottom: '8px', lineHeight: 1.3 }}>
-                    <Link href={`/blog/${post.slug}`} style={{ color: '#1D1D1F', textDecoration: 'none' }}>
+                    <Link href={`/blog/${post.slug}`} className="stretched-link" style={{ color: '#1D1D1F', textDecoration: 'none' }}>
                       {post.title}
                     </Link>
                   </h2>
@@ -146,17 +147,16 @@ export default function BlogIndex() {
                   </p>
                 </div>
 
-                <Link
-                  href={`/blog/${post.slug}`}
+                <span
+                  aria-hidden="true"
                   style={{
                     color: '#0066CC',
                     fontSize: '13.5px',
                     fontWeight: 500,
-                    textDecoration: 'none',
                   }}
                 >
                   Read guide ›
-                </Link>
+                </span>
               </article>
             ))}
           </div>

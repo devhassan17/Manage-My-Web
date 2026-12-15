@@ -29,6 +29,7 @@ export default function SEOHead({
   showBreadcrumbs = false,
   schemaData = null,
   serverSeo = null,
+  preloadImage = '',
 }) {
   const fullTitle = title.includes('ManageMyWeb') ? title : `${title} | ManageMyWeb`;
   const absoluteOgImage = ogImage.startsWith('http')
@@ -162,6 +163,7 @@ export default function SEOHead({
       <link rel="alternate" hrefLang="x-default" href={cleanCanonical} />
       <link rel="alternate" type="text/plain" href={`${SITE_URL}/llms.txt`} title="ManageMyWeb Overview" />
       <link rel="alternate" type="text/plain" href={`${SITE_URL}/llms-full.txt`} title="ManageMyWeb Guide" />
+      {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchPriority="high" />}
 
       {/* Open Graph / Social */}
       <meta property="og:type" content={ogType} />

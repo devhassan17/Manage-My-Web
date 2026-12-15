@@ -92,20 +92,33 @@ export default function Pricing() {
   return (
     <>
       <SEOHead
-        title="3D Store Development Pricing & Quotation | ManageMyWeb"
-        description="Learn how ManageMyWeb scopes custom 3D virtual store development and optional website management. Request a free 3D store demo or a custom project quotation."
+        title="3D Store Development Pricing & Quotes | ManageMyWeb"
+        description="Compare Starter 3D Storefront, Full 3D Flagship, and Managed Web Operations scopes. Start with a free working 3D demo or request a custom itemized quote."
         keywords="3D ecommerce website cost, 3D storefront pricing, custom Shopify 3D quote, website management retainer pricing"
         canonicalUrl="https://www.managemyweb.co/pricing"
         showBreadcrumbs={true}
-        schemaData={{
-          '@type': 'OfferCatalog',
-          name: 'ManageMyWeb 3D Storefront & Web Operations Scopes',
-          itemListElement: tiers.map((t) => ({
-            '@type': 'Offer',
-            name: t.name,
-            description: t.description,
-          })),
-        }}
+        schemaData={[
+          {
+            '@type': 'OfferCatalog',
+            name: 'ManageMyWeb 3D Storefront & Web Operations Scopes',
+            itemListElement: tiers.map((t) => ({
+              '@type': 'Offer',
+              name: t.name,
+              description: t.description,
+            })),
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a,
+              },
+            })),
+          },
+        ]}
       />
 
       <CountdownBanner onClaimDemo={() => openModal('demo', 'Spatial Retail Flagship')} />
@@ -318,6 +331,58 @@ export default function Pricing() {
               </div>
             ))}
           </div>
+
+          {/* Scope Comparison Breakdown */}
+          <section
+            style={{
+              background: '#FFFFFF',
+              border: '1px solid #D2D2D7',
+              borderRadius: '20px',
+              padding: '32px 28px',
+              marginBottom: '40px',
+            }}
+          >
+            <h2 style={{ fontSize: 'clamp(22px, 3vw, 28px)', fontWeight: 600, color: '#1D1D1F', marginBottom: '8px', textAlign: 'center' }}>
+              How Each Scope Is Sized &amp; Quoted
+            </h2>
+            <p style={{ color: '#6E6E73', fontSize: '14.5px', lineHeight: 1.55, textAlign: 'center', maxWidth: '640px', margin: '0 auto 24px auto' }}>
+              Every custom quotation is itemized across five transparent deliverables so you only pay for the exact 3D assets and platform work your store needs.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+              {[
+                {
+                  label: '01 · Product Count',
+                  title: 'Hero SKUs vs. Full Room',
+                  detail: 'Starter scopes typically focus on 10–25 best-sellers; Flagship builds expand across curated collections and multi-zone displays.',
+                },
+                {
+                  label: '02 · 3D Asset Source',
+                  title: 'CAD/glTF vs. Photo Modeling',
+                  detail: 'Existing CAD/3D product files lower modeling hours; flat product photos require custom low-poly web modeling and texture compression.',
+                },
+                {
+                  label: '03 · Platform Integration',
+                  title: 'Shopify, Woo or Custom',
+                  detail: 'Standard Shopify Storefront API and WooCommerce REST checkout routing are straightforward; bespoke subscriptions or ERPs add scoped API work.',
+                },
+                {
+                  label: '04 · Ongoing Support',
+                  title: 'Handoff vs. Monthly Care',
+                  detail: 'Take full code ownership on handoff, or add optional monthly operations for CDN hosting, backups, speed hygiene, and seasonal shelf swaps.',
+                },
+              ].map((item) => (
+                <div key={item.label} style={{ background: '#FBFBFD', border: '1px solid #E5E5EA', borderRadius: '14px', padding: '18px' }}>
+                  <div style={{ fontSize: '11px', fontWeight: 600, color: '#0066CC', textTransform: 'uppercase', marginBottom: '4px' }}>
+                    {item.label}
+                  </div>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#1D1D1F', marginBottom: '6px' }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: '#424245', lineHeight: 1.5 }}>{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
           <div style={{ textAlign: 'center' }}>
             <Link href="/blog/what-affects-the-cost-of-a-3d-ecommerce-website" className="apple-link" style={{ fontSize: '15px' }}>
