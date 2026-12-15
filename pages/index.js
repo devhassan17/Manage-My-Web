@@ -153,7 +153,7 @@ export default function Home({ serverSeo }) {
               'See how shoppers explore a browser-based 3D storefront, view products on shelves, and route into checkout without downloading an app.',
             thumbnailUrl: ['https://www.managemyweb.co/images/og-cover.png'],
             uploadDate: '2026-11-08T00:00:00+00:00',
-            duration: 'PT30S',
+            duration: 'PT34S',
             contentUrl: 'https://www.managemyweb.co/videos/3d-store-preview.mp4',
             embedUrl: 'https://www.managemyweb.co/experience',
           },

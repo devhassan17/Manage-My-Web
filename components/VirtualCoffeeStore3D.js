@@ -63,7 +63,7 @@ export default function VirtualCoffeeStore3D({ onOpenContact, isFullscreen = fal
           <video
             ref={videoRef}
             src={videoSrc}
-            poster="/images/og-cover.png"
+            poster="/images/3d-store-poster.jpg"
             preload="metadata"
             autoPlay={!reducedMotion}
             loop={!reducedMotion}
@@ -289,7 +289,7 @@ export default function VirtualCoffeeStore3D({ onOpenContact, isFullscreen = fal
           <video
             ref={videoRef}
             src={videoSrc}
-            poster="/images/og-cover.png"
+            poster="/images/3d-store-poster.jpg"
             preload="metadata"
             autoPlay={!reducedMotion}
             loop={!reducedMotion}

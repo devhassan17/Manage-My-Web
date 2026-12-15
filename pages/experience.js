@@ -23,7 +23,7 @@ export default function ExperiencePage() {
             'See how customers walk inside a 3D online store on their phone or laptop, click products on the shelves, add to cart, and check out in one tap.',
           thumbnailUrl: ['https://www.managemyweb.co/images/og-cover.png'],
           uploadDate: '2026-11-08T00:00:00+00:00',
-          duration: 'PT30S',
+          duration: 'PT34S',
           contentUrl: 'https://www.managemyweb.co/videos/3d-store-preview.mp4',
           embedUrl: 'https://www.managemyweb.co/experience',
         }}

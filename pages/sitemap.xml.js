@@ -8,7 +8,7 @@ const VIDEO_META = {
   description:
     'Watch how ManageMyWeb turns a standard Shopify, WooCommerce, or custom online store into a fast 3D shop customers can walk through on any phone or computer.',
   contentLoc: `${BASE_URL}/videos/3d-store-preview.mp4`,
-  duration: 30,
+  duration: 34,
   publicationDate: '2026-11-08T00:00:00+00:00',
 };
 
