@@ -14,7 +14,7 @@ export default function About() {
     <>
       <SEOHead
         title="About ManageMyWeb | 3D Commerce Engineers"
-        description="Learn how ManageMyWeb builds browser-based 3D e-commerce websites for Shopify, WooCommerce, and independent retail brands while supporting day-to-day store operations."
+        description="Learn how ManageMyWeb engineers browser-based 3D e-commerce storefronts for Shopify and WooCommerce brands alongside optional managed web operations."
         keywords="about ManageMyWeb, 3D commerce engineers, 3D ecommerce development team, Shopify and WooCommerce agency"
         canonicalUrl="https://www.managemyweb.co/about"
         showBreadcrumbs={true}
@@ -113,6 +113,15 @@ export default function About() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 28px auto' }}>
+            <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', fontWeight: 600, color: '#1D1D1F', marginBottom: '8px' }}>
+              Engineering Principles Behind Every Build
+            </h2>
+            <p style={{ color: '#6E6E73', fontSize: '15px', lineHeight: 1.55, margin: 0 }}>
+              Prototype-first validation, clean code ownership, and browser-native performance across phones and desktops.
+            </p>
           </div>
 
           <div

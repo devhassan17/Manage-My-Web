@@ -53,6 +53,10 @@ export default function ThreeDVirtualStores() {
       a: 'Where supported by your storefront setup, your product database, pricing rules, inventory levels, payment gateways, shipping calculations, and order management stay inside Shopify or WooCommerce.',
     },
     {
+      q: 'How many products should we stage inside a 3D virtual store?',
+      a: 'Most brands start by curating 10 to 30 hero products, bundles, or seasonal drop items inside a focused 3D room while keeping full-catalog search and filters on fast classic 2D pages.',
+    },
+    {
       q: 'How do mobile performance and low-power fallbacks work?',
       a: 'We compress 3D geometry and textures carefully so mobile browsers stay responsive, while keeping core product text, navigation, static previews, and checkout buttons available in normal semantic HTML.',
     },
@@ -62,19 +66,33 @@ export default function ThreeDVirtualStores() {
     <>
       <SEOHead
         title="Custom 3D Virtual Store Development | ManageMyWeb"
-        description="Explore bespoke browser-based 3D virtual stores with product displays, brand storytelling and commerce integrations. See how ManageMyWeb develops your showroom."
-        keywords="custom 3D virtual store development, 3D ecommerce website development, Shopify 3D store integration, WooCommerce 3D showroom"
+        description="Build a fast browser-based 3D virtual store synced with Shopify or WooCommerce. Explore architecture, deliverables, mobile fallbacks, and request a free demo."
+        keywords="custom 3D virtual store development, 3D ecommerce website development, 3D virtual store agency, Shopify 3D store integration, WooCommerce 3D showroom"
         canonicalUrl="https://www.managemyweb.co/services/3d-virtual-stores"
         showBreadcrumbs={true}
-        schemaData={{
-          '@type': 'Service',
-          name: 'Custom 3D Virtual Store Development',
-          serviceType: '3D E-Commerce Website Development',
-          provider: { '@id': 'https://www.managemyweb.co/#organization' },
-          areaServed: 'Worldwide',
-          description:
-            'Browser-based interactive 3D virtual storefront design and integration for Shopify, WooCommerce, and custom e-commerce brands.',
-        }}
+        preloadImage="/images/3d-store-poster.jpg"
+        schemaData={[
+          {
+            '@type': 'Service',
+            name: 'Custom 3D Virtual Store Development',
+            serviceType: '3D E-Commerce Website Development',
+            provider: { '@id': 'https://www.managemyweb.co/#organization' },
+            areaServed: 'Worldwide',
+            description:
+              'Browser-based interactive 3D virtual storefront design and integration for Shopify, WooCommerce, and custom e-commerce brands.',
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a,
+              },
+            })),
+          },
+        ]}
       />
 
       <CountdownBanner onClaimDemo={() => setDemoModalOpen(true)} />
@@ -202,6 +220,43 @@ export default function ThreeDVirtualStores() {
                   WooCommerce Integration Details →
                 </Link>
               </div>
+            </div>
+          </div>
+
+          {/* Deliverables & Best-Fit Criteria (AEO-ready structured summary) */}
+          <div style={{ background: '#FFFFFF', border: '1px solid #D2D2D7', borderRadius: '20px', padding: '32px' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: 600, color: '#1D1D1F', marginBottom: '10px' }}>
+              What Every Custom 3D Storefront Build Includes
+            </h2>
+            <p style={{ color: '#424245', fontSize: '15px', lineHeight: 1.6, marginBottom: '20px' }}>
+              Every project starts with a free working prototype featuring 2–3 of your real products so you can verify mobile speed and usability before scoping full delivery.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+              {[
+                {
+                  title: 'Web-Optimized 3D Assets',
+                  desc: 'Lightweight glTF/GLB models with Draco mesh and texture compression hosted on fast edge CDN caching.',
+                },
+                {
+                  title: 'Live Catalog & Checkout Sync',
+                  desc: 'Connected via Shopify Storefront API or WooCommerce Store/REST APIs so prices, variants, and orders stay in one backend.',
+                },
+                {
+                  title: 'SEO & AI Search Hygiene',
+                  desc: 'Server-rendered HTML headlines, product summaries, breadcrumbs, and truthful JSON-LD outside the WebGL canvas.',
+                },
+                {
+                  title: 'Best-Fit Retail Verticals',
+                  desc: 'Curated 10–30 SKU rooms for specialty coffee, fashion drops, skincare routines, watches, audio hardware, and decor.',
+                },
+              ].map((item) => (
+                <div key={item.title} style={{ background: '#FBFBFD', border: '1px solid #E5E5EA', borderRadius: '14px', padding: '18px' }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#1D1D1F', marginBottom: '6px' }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: '#424245', lineHeight: 1.55 }}>{item.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

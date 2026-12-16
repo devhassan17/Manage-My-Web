@@ -70,7 +70,7 @@ const CORE_ROUTES = [
     changefreq: 'weekly',
     image: '/images/og-cover.png',
     title: 'Custom 3D Virtual Store Development',
-    lastmod: '2026-11-22T00:00:00+00:00',
+    lastmod: '2026-12-16T00:00:00+00:00',
   },
   {
     path: '/services/web-management',
@@ -78,7 +78,7 @@ const CORE_ROUTES = [
     changefreq: 'weekly',
     image: '/images/og-cover.png',
     title: 'Managed Website Operations & E-Commerce Support',
-    lastmod: '2026-11-22T00:00:00+00:00',
+    lastmod: '2026-12-16T00:00:00+00:00',
   },
   {
     path: '/services/ecommerce-growth',
@@ -86,7 +86,7 @@ const CORE_ROUTES = [
     changefreq: 'weekly',
     image: '/images/og-cover.png',
     title: 'E-Commerce Conversion & Checkout Optimization',
-    lastmod: '2026-11-22T00:00:00+00:00',
+    lastmod: '2026-12-16T00:00:00+00:00',
   },
   {
     path: '/pricing',
@@ -102,7 +102,7 @@ const CORE_ROUTES = [
     changefreq: 'monthly',
     image: '/images/clients/moyee-nl.png',
     title: 'E-Commerce Projects & Client Work',
-    lastmod: '2026-11-22T00:00:00+00:00',
+    lastmod: '2026-12-16T00:00:00+00:00',
   },
   {
     path: '/contact',
@@ -118,7 +118,7 @@ const CORE_ROUTES = [
     changefreq: 'monthly',
     image: '/images/og-cover.png',
     title: 'About ManageMyWeb | 3D Commerce Engineers',
-    lastmod: '2026-11-22T00:00:00+00:00',
+    lastmod: '2026-12-16T00:00:00+00:00',
   },
   {
     path: '/faq',
@@ -126,7 +126,7 @@ const CORE_ROUTES = [
     changefreq: 'monthly',
     image: '/images/og-cover.png',
     title: '3D E-Commerce Website FAQs',
-    lastmod: '2026-11-22T00:00:00+00:00',
+    lastmod: '2026-12-16T00:00:00+00:00',
   },
   {
     path: '/blog',

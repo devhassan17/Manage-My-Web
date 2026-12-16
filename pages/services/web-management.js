@@ -29,20 +29,33 @@ export default function WebManagement() {
   return (
     <>
       <SEOHead
-        title="Managed Website Operations & E-Commerce Support | ManageMyWeb"
-        description="Technical website management for e-commerce brands: hosting, DNS, monitoring, security, updates and ongoing optimization. Discuss a custom support plan."
+        title="Managed Website Operations & Store Care | ManageMyWeb"
+        description="Technical website management for e-commerce brands: cloud hosting, DNS, SSL, email setup, off-site backups, speed care, and routine store updates."
         keywords="managed website operations, ecommerce website maintenance, technical website support, managed cloud hosting, WordPress and Shopify maintenance"
         canonicalUrl="https://www.managemyweb.co/services/web-management"
         showBreadcrumbs={true}
-        schemaData={{
-          '@type': 'Service',
-          name: 'Managed Website Operations & E-Commerce Support',
-          serviceType: 'Website Management & Support',
-          provider: { '@id': 'https://www.managemyweb.co/#organization' },
-          areaServed: 'Worldwide',
-          description:
-            'Ongoing technical website operations for online stores: cloud hosting, DNS, email deliverability, security backups, speed hygiene, and routine updates.',
-        }}
+        schemaData={[
+          {
+            '@type': 'Service',
+            name: 'Managed Website Operations & E-Commerce Support',
+            serviceType: 'Website Management & Support',
+            provider: { '@id': 'https://www.managemyweb.co/#organization' },
+            areaServed: 'Worldwide',
+            description:
+              'Ongoing technical website operations for online stores: cloud hosting, DNS, email deliverability, security backups, speed hygiene, and routine updates.',
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a,
+              },
+            })),
+          },
+        ]}
       />
 
       <CountdownBanner onClaimDemo={() => setDemoModalOpen(true)} />

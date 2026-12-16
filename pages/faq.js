@@ -53,6 +53,16 @@ export default function FAQPage() {
       a: 'Our optional monthly website support service covers hosting management, domain/DNS records, SSL checks, email authentication (SPF/DKIM/DMARC), off-site backups, speed hygiene, and routine storefront edits.',
     },
     {
+      category: 'Catalog Scope',
+      q: 'How many products should we stage inside a 3D store?',
+      a: 'Most brands curate 10 to 30 flagship products, gift sets, or seasonal drops inside the 3D showroom so loading stays fast on phones, while keeping full-catalog search and filters on classic 2D collection pages.',
+    },
+    {
+      category: 'Mobile & Access',
+      q: 'Do shoppers need a VR headset or mobile app?',
+      a: 'No. Every 3D storefront opens directly inside Chrome, Safari, and Edge on phones, tablets, and desktops with tap-friendly navigation and a low-power static preview mode.',
+    },
+    {
       category: 'Ownership',
       q: 'Who owns the domain name and store data?',
       a: 'You retain full legal ownership of your domain name, brand assets, product catalog, analytics accounts, and customer transaction data.',
@@ -63,7 +73,7 @@ export default function FAQPage() {
     <>
       <SEOHead
         title="3D E-Commerce Website FAQs | ManageMyWeb"
-        description="Plain-English answers about custom 3D online stores: how browser demos work, Shopify and WooCommerce compatibility, Google SEO, mobile fallbacks, and pricing scope."
+        description="Clear answers on custom 3D online stores: free browser demos, Shopify & WooCommerce integration, Google SEO, mobile speed fallbacks, and pricing scope."
         keywords="3D ecommerce website FAQ, 3D Shopify store questions, how 3D websites work, 3D online store cost"
         canonicalUrl="https://www.managemyweb.co/faq"
         showBreadcrumbs={true}

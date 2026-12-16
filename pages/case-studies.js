@@ -44,7 +44,7 @@ export default function CaseStudies() {
     <>
       <SEOHead
         title="E-Commerce Projects & Client Work | ManageMyWeb"
-        description="Explore e-commerce storefronts and digital projects delivered across the Netherlands, UK, Ireland, USA, Australia, and Canada—including Moyee Coffee and DermaDistributor."
+        description="Explore e-commerce stores and digital projects delivered across Europe, North America, and Australia—including Moyee Coffee and DermaDistributor."
         keywords="ManageMyWeb projects, ecommerce website portfolio, Shopify client storefronts, WooCommerce development work"
         canonicalUrl="https://www.managemyweb.co/case-studies"
         showBreadcrumbs={true}

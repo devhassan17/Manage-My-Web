@@ -78,6 +78,17 @@ export default function ThreeDStoreExamples() {
         canonicalUrl="https://www.managemyweb.co/3d-store-examples"
         showBreadcrumbs={true}
         preloadImage="/images/3d-store-poster.jpg"
+        schemaData={{
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.a,
+            },
+          })),
+        }}
       />
 
       <CountdownBanner onClaimDemo={() => setDemoModalOpen(true)} />

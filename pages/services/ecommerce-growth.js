@@ -30,19 +30,32 @@ export default function EcommerceGrowth() {
     <>
       <SEOHead
         title="E-Commerce Conversion & Checkout Optimization | ManageMyWeb"
-        description="Remove slow mobile pages, clumsy forms, and missing buyer context so more store visitors complete checkout. Clear audits, speed cleanup, and express checkout support."
+        description="Fix slow mobile store pages, clunky checkout forms, and missing product context. Speed cleanup, express wallet routing, and clean conversion tracking."
         keywords="ecommerce conversion optimization, Shopify checkout optimization, reduce cart abandonment, mobile store speed fixes, online store CRO"
         canonicalUrl="https://www.managemyweb.co/services/ecommerce-growth"
         showBreadcrumbs={true}
-        schemaData={{
-          '@type': 'Service',
-          name: 'E-Commerce Conversion & Checkout Optimization',
-          serviceType: 'Conversion Rate & Checkout Optimization',
-          provider: { '@id': 'https://www.managemyweb.co/#organization' },
-          areaServed: 'Worldwide',
-          description:
-            'Practical mobile performance cleanup, product context clarity, and streamlined express checkout integration for e-commerce brands.',
-        }}
+        schemaData={[
+          {
+            '@type': 'Service',
+            name: 'E-Commerce Conversion & Checkout Optimization',
+            serviceType: 'Conversion Rate & Checkout Optimization',
+            provider: { '@id': 'https://www.managemyweb.co/#organization' },
+            areaServed: 'Worldwide',
+            description:
+              'Practical mobile performance cleanup, product context clarity, and streamlined express checkout integration for e-commerce brands.',
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a,
+              },
+            })),
+          },
+        ]}
       />
 
       <CountdownBanner onClaimDemo={() => setDemoModalOpen(true)} />
@@ -154,7 +167,7 @@ export default function EcommerceGrowth() {
               <Link href="/blog/why-online-stores-load-slowly-on-mobile" className="apple-link" style={{ fontSize: '14px' }}>
                 Why stores feel slow on phones →
               </Link>
-              <Link href="/blog/how-to-stop-cart-abandonment" className="apple-link" style={{ fontSize: '14px' }}>
+              <Link href="/blog/why-traditional-ecommerce-grids-are-dying" className="apple-link" style={{ fontSize: '14px' }}>
                 Practical checkout friction fixes →
               </Link>
             </div>
