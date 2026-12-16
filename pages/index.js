@@ -970,7 +970,10 @@ export default function Home({ serverSeo }) {
         />
       </main>
 
-      <Footer onOpenDemoModal={() => openModalForCategory('Fashion, Apparel & Footwear', 'demo')} />
+      <Footer
+        showFeaturedBadges={true}
+        onOpenDemoModal={() => openModalForCategory('Fashion, Apparel & Footwear', 'demo')}
+      />
 
       <LeadModal
         isOpen={demoModalOpen}

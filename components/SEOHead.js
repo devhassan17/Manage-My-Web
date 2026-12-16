@@ -73,7 +73,10 @@ export default function SEOHead({
         availableLanguage: ['English'],
       },
     ],
-    sameAs: ['https://github.com/devhassan17/Manage-My-Web'],
+    sameAs: [
+      'https://github.com/devhassan17/Manage-My-Web',
+      'https://peerpush.com/p/3d-e-commerce-website-development',
+    ],
   };
 
   const websiteSchema = {

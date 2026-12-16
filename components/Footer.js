@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { usePublicContact } from '../utils/usePublicConfig';
 import { trackWhatsAppClick } from '../utils/analytics';
 
-export default function Footer({ onOpenDemoModal }) {
+export default function Footer({ onOpenDemoModal, showFeaturedBadges = false }) {
   const currentYear = new Date().getFullYear();
   const { contactInfo, waRaw } = usePublicContact();
   const waUrl = `https://wa.me/${waRaw}?text=${encodeURIComponent(
@@ -103,6 +103,25 @@ export default function Footer({ onOpenDemoModal }) {
                 {contactInfo.supportEmail}
               </a>
             </div>
+            {showFeaturedBadges && (
+              <div style={{ marginTop: '14px' }}>
+                <a
+                  href="https://peerpush.com/p/3d-e-commerce-website-development"
+                  target="_blank"
+                  rel="noopener"
+                  style={{ display: 'inline-block' }}
+                >
+                  <img
+                    src="https://peerpush.com/p/3d-e-commerce-website-development/badge.png"
+                    alt="3D E-Commerce Website Development on PeerPush"
+                    width="230"
+                    height="65"
+                    loading="lazy"
+                    style={{ width: '230px', maxWidth: '100%', height: 'auto', display: 'block' }}
+                  />
+                </a>
+              </div>
+            )}
           </div>
 
           <div>
